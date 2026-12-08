@@ -21,6 +21,14 @@ N_FFT = 512
 HOP_LENGTH = 256   # ~16ms hop within each 1-second chunk
 N_MELS = 64
 
+# Dominant frequency: a longer FFT frame for a finer frequency resolution.
+# 2048 samples at 16 kHz gives ~7.8 Hz per bin, enough to separate the
+# fundamental of a buzz (~310-365 Hz) from that of flight (~135-200 Hz)
+# (docs/literatuur-audiofeatures.md, part 3).
+DOM_FREQ_N_FFT = 2048
+DOM_FREQ_HOP = 512
+DOM_FREQ_BAND = (100.0, 500.0)  # Hz
+
 # ============================================================
 # HELPERS
 # ============================================================
@@ -71,10 +79,51 @@ def load_label_lookup(csv_path):
     return lookup
 
 
-def extract_second_features(audio_chunk, sr):
+def power_spectrum(audio_chunk):
+    """Power spectrum of one chunk, averaged over its frames (DOM_FREQ_N_FFT bins)."""
+    spectrum = np.abs(
+        librosa.stft(audio_chunk, n_fft=DOM_FREQ_N_FFT, hop_length=DOM_FREQ_HOP)
+    ) ** 2
+    return spectrum.mean(axis=1)
+
+
+def dominant_frequency(power, sr, band=DOM_FREQ_BAND, background=None):
+    """
+    Frequency (Hz) with the most energy within `band`. Returns NaN for silence.
+
+    Bumblebee buzzes have their fundamental around 310-365 Hz and flight around
+    135-200 Hz (Pritchard & Vallejo-Marin, 2020; Morgan et al., 2016).
+
+    In our greenhouse recordings the raw peak nearly always sits near 100-120 Hz
+    (mains hum and fans), whatever the label. With `background` (the median
+    power spectrum of the whole recording) the peak is taken on power divided by
+    that background, i.e. where this second differs most from its recording.
+    """
+    freqs = librosa.fft_frequencies(sr=sr, n_fft=DOM_FREQ_N_FFT)
+    in_band = (freqs >= band[0]) & (freqs <= band[1])
+    band_power = power[in_band]
+    if band_power.sum() == 0:
+        return float("nan")
+    if background is not None:
+        band_power = band_power / (background[in_band] + 1e-12)
+    return float(freqs[in_band][np.argmax(band_power)])
+
+
+def recording_background(y, sr):
+    """Median power spectrum over all whole seconds of one recording."""
+    n_seconds = len(y) // sr
+    if n_seconds == 0:
+        return None
+    spectra = [power_spectrum(y[i * sr : (i + 1) * sr]) for i in range(n_seconds)]
+    return np.median(spectra, axis=0)
+
+
+def extract_second_features(audio_chunk, sr, background=None):
     """
     Extract aggregated features from a 1-second audio chunk.
     Returns a flat dict of feature_name -> value (mean across frames).
+    `background` is the recording's median power spectrum (see
+    recording_background); without it the relative dominant frequency is NaN.
     """
     if len(audio_chunk) == 0:
         return None
@@ -113,6 +162,13 @@ def extract_second_features(audio_chunk, sr):
     row["rms_mean"] = float(np.mean(rms))
     row["spectral_centroid_mean"] = float(np.mean(spec_centroid))
     row["spectral_rolloff_mean"] = float(np.mean(spec_rolloff))
+    power = power_spectrum(audio_chunk)
+    row["dominant_freq_100_500"] = dominant_frequency(power, sr)
+    row["dominant_freq_100_500_rel"] = (
+        dominant_frequency(power, sr, background=background)
+        if background is not None
+        else float("nan")
+    )
 
     return row
 
@@ -148,6 +204,7 @@ def main():
 
         y, sr = librosa.load(wav_path, sr=SAMPLE_RATE, mono=True)
         duration_seconds = int(np.floor(len(y) / sr))
+        background = recording_background(y, sr)
 
         for i in range(duration_seconds):
             chunk_start = file_start + timedelta(seconds=i)
@@ -156,7 +213,7 @@ def main():
             label = label_lookup.get(chunk_start, None)
 
             chunk = y[i * sr : (i + 1) * sr]
-            features = extract_second_features(chunk, sr)
+            features = extract_second_features(chunk, sr, background=background)
             if features is None:
                 continue
 
