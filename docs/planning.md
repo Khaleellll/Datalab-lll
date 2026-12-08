@@ -4,6 +4,9 @@ Ieder teamlid werkt 4 uur per week aan het project. Het project is af op vrijdag
 We tellen in lesweken. De Done-lijst op Trello heet naar de lesweek: **Done week 11**, **Done week 12**, enzovoort.
 Tonna is de contactpersoon voor Sam en doet coördinatie en rapportage; Malak doet literatuur en methode (de rollen zijn in lesweek 12 omgewisseld).
 De fasen komen uit het plan van aanpak, hoofdstuk 5. Daar staat de oplevering in lesweek 18; lesweek 19 is de laatste week.
+We volgen de data science life cycle: probleem begrijpen, data begrijpen, data voorbereiden, modelleren, evalueren en opleveren. Elke fase krijgt een plek in het rapport.
+
+**Aangepast op 02-12-2026, na het gesprek met de docent:** lesweek 13 draait om feature engineering van de MFCC's en het vergelijken van modellen; lesweek 14 om unsupervised learning (clustering) en de labelkwaliteit. De labelcontrole schuift daarvoor van lesweek 13 naar 14, de grid search naar lesweek 14.
 
 ## Lesweken
 
@@ -11,8 +14,8 @@ De fasen komen uit het plan van aanpak, hoofdstuk 5. Daar staat de oplevering in
 |---|---|---|
 | 11 | 16-11 t/m 20-11-2026 | bord en werkwijze; start feature engineering |
 | 12 | 23-11 t/m 27-11-2026 | XGBoost en eerste nieuwe features |
-| 13 | 30-11 t/m 04-12-2026 | features uit de audio; grid search |
-| 14 | 07-12 t/m 11-12-2026 | kortere vensters; modellen op de nieuwe features |
+| 13 | 30-11 t/m 04-12-2026 | feature engineering MFCC; modellen vergelijken |
+| 14 | 07-12 t/m 11-12-2026 | unsupervised (clustering); labelkwaliteit; grid search |
 | 15 | 14-12 t/m 18-12-2026 | modelkeuze |
 | – | 21-12-2026 t/m 01-01-2027 | kerstvakantie, geen kaarten |
 | 16 | 04-01 t/m 08-01-2027 | eindevaluatie |
@@ -41,22 +44,22 @@ De fasen komen uit het plan van aanpak, hoofdstuk 5. Daar staat de oplevering in
 - Malak: hyperparameters voor de grid search van XGBoost onderbouwen (welke, en welke waarden).
 - Tonna: afspraak met Sam voorbereiden: resultaten van lesweek 11 en 12; opzet van het adviesrapport.
 
-## Lesweek 13 (30-11 t/m 04-12)
-- Khaleel: nieuwe features uit de wav-bestanden: dominante frequentie en bandenergie (FFT).
-- Ahmed: spectrogrammen van buzz, flight en radio maken en vergelijken; steekproef labelcontrole, beoordelaar 1.
-- Gamal: grid search XGBoost in Colab op de huidige features.
-- Malak: steekproef labelcontrole, beoordelaar 2 (onafhankelijk van Ahmed).
-- Tonna: factsheet opzetten; besluitenverslag bijwerken.
+## Lesweek 13 (30-11 t/m 04-12): feature engineering MFCC
+- Khaleel: dominante frequentie (FFT, 100–500 Hz); MFCC-extractie met instelbare parameters (`n_mfcc` 20/40, `n_fft` 512/2048, `n_mels` 64/128, delta-std en delta-delta); de nieuwe features controleren.
+- Ahmed: MFCC stap voor stap narekenen (FFT, spectrogram, mel, log, DCT) en vergelijken met librosa; uitzoeken waarom de delta-features weinig toevoegen; feature importance op de beste MFCC-variant.
+- Gamal: modellen vergelijken (SVM, XGBoost, random forest, logistische regressie) op dezelfde folds, eerst op de huidige features en daarna op de MFCC-varianten; de beste combinatie, ook per recorder.
+- Malak: uitleg van de MFCC en onderbouwing van de parameters (voor het methodehoofdstuk); literatuur over clustering van insectengeluid, als voorbereiding op lesweek 14.
+- Tonna: factsheet opzetten; besluitenverslag bijwerken; overzicht van ons werk per fase van de data science life cycle.
 
-## Lesweek 14 (07-12 t/m 11-12)
-- Khaleel: meer spectrale features (bandwidth, contrast, flatness, flux) en kortere vensters (250 en 500 ms).
-- Gamal: grid search XGBoost op de nieuwe features.
-- Ahmed: Cohen's kappa en een oordeel over de labelkwaliteit; feature importance op de nieuwe features.
-- Malak: SVM en logistische regressie opnieuw op de nieuwe features, ter vergelijking.
-- Tonna: resultaten samenvatten voor Sam: is de data voldoende (beslismoment uit het plan)?
+## Lesweek 14 (07-12 t/m 11-12): unsupervised en labelkwaliteit
+- Gamal: clustering op alle seconden, ook de ongelabelde (UMAP met KMeans, GMM of HDBSCAN, op MFCC of mel-spectrogram); grid search XGBoost op de beste featureset.
+- Ahmed: steekproef labelcontrole trekken en labelen (beoordelaar 1); Cohen's kappa; clusters vergelijken met de labels (ARI) en met de recorder.
+- Malak: codeboek voor de labelcontrole; labelen (beoordelaar 2); methode van de labelcontrole.
+- Khaleel: bandenergie in de flight- en buzz-band en hun verhouding; kortere vensters (500 en 250 ms) voor de beste featureset.
+- Tonna: resultaten samenvatten voor Sam: is de data voldoende (beslismoment uit het plan)?; factsheet: tekst over de vraag en de data.
 
 ## Lesweek 15 (14-12 t/m 18-12)
-- Gamal: alle modellen vergelijken en een keuze maken (macro-F1, precision buzz, spreiding over de folds).
+- Gamal: alle modellen vergelijken en een keuze maken (macro-F1, precision buzz, spreiding over de folds); als lesweek 14 daar aanleiding voor geeft, ook met cluster-features of semi-supervised (label propagation).
 - Khaleel: resultaten per recorder (16 kHz en 384 kHz); pipeline opschonen.
 - Ahmed: fouten van het gekozen model beluisteren (kwalitatieve foutanalyse).
 - Malak: methodehoofdstuk van het adviesrapport.
