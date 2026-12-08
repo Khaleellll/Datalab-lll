@@ -1,4 +1,6 @@
+import argparse
 import os
+from dataclasses import dataclass
 import numpy as np
 import pandas as pd
 import librosa
@@ -28,6 +30,45 @@ N_MELS = 64
 DOM_FREQ_N_FFT = 2048
 DOM_FREQ_HOP = 512
 DOM_FREQ_BAND = (100.0, 500.0)  # Hz
+
+
+@dataclass(frozen=True)
+class MfccConfig:
+    """
+    MFCC settings. The defaults reproduce the original 64 features.
+
+    n_fft sets the frequency resolution: 512 samples at 16 kHz gives 31 Hz per
+    bin, 2048 gives 7.8 Hz. n_mfcc can be at most n_mels. With extra_deltas the
+    std of the deltas and of the delta-deltas are added per coefficient: the
+    mean of a delta over one second is nearly always close to zero.
+    """
+
+    n_mfcc: int = N_MFCC
+    n_fft: int = N_FFT
+    n_mels: int = N_MELS
+    extra_deltas: bool = False
+
+    def __post_init__(self):
+        if self.n_mfcc > self.n_mels:
+            raise ValueError(f"n_mfcc ({self.n_mfcc}) cannot exceed n_mels ({self.n_mels})")
+
+    def output_csv(self):
+        """Default settings keep the original file name; a variant gets its own."""
+        if self == MfccConfig():
+            return OUTPUT_CSV
+        name = f"bee_features_mfcc{self.n_mfcc}_nfft{self.n_fft}_nmels{self.n_mels}"
+        if self.extra_deltas:
+            name += "_deltas"
+        return os.path.join(OUTPUT_DIR, name + ".csv")
+
+
+# The variants built by `uv run preprocess --variants`, to compare models on.
+MFCC_VARIANTS = [
+    MfccConfig(n_mfcc=20, n_fft=512, n_mels=64, extra_deltas=True),
+    MfccConfig(n_mfcc=40, n_fft=512, n_mels=64, extra_deltas=True),
+    MfccConfig(n_mfcc=20, n_fft=2048, n_mels=128, extra_deltas=True),
+    MfccConfig(n_mfcc=40, n_fft=2048, n_mels=128, extra_deltas=True),
+]
 
 # ============================================================
 # HELPERS
@@ -118,12 +159,13 @@ def recording_background(y, sr):
     return np.median(spectra, axis=0)
 
 
-def extract_second_features(audio_chunk, sr, background=None):
+def extract_second_features(audio_chunk, sr, background=None, mfcc_cfg=MfccConfig()):
     """
     Extract aggregated features from a 1-second audio chunk.
     Returns a flat dict of feature_name -> value (mean across frames).
     `background` is the recording's median power spectrum (see
     recording_background); without it the relative dominant frequency is NaN.
+    `mfcc_cfg` sets the MFCC parameters (see MfccConfig).
     """
     if len(audio_chunk) == 0:
         return None
@@ -136,12 +178,13 @@ def extract_second_features(audio_chunk, sr, background=None):
     mfcc = librosa.feature.mfcc(
         y=audio_chunk,
         sr=sr,
-        n_mfcc=N_MFCC,
-        n_fft=N_FFT,
+        n_mfcc=mfcc_cfg.n_mfcc,
+        n_fft=mfcc_cfg.n_fft,
         hop_length=HOP_LENGTH,
-        n_mels=N_MELS,
+        n_mels=mfcc_cfg.n_mels,
     )
     delta = librosa.feature.delta(mfcc)
+    delta2 = librosa.feature.delta(mfcc, order=2) if mfcc_cfg.extra_deltas else None
 
     zcr = librosa.feature.zero_crossing_rate(audio_chunk, hop_length=HOP_LENGTH)
     rms = librosa.feature.rms(y=audio_chunk, hop_length=HOP_LENGTH)
@@ -153,10 +196,13 @@ def extract_second_features(audio_chunk, sr, background=None):
     )
 
     row = {}
-    for j in range(N_MFCC):
+    for j in range(mfcc_cfg.n_mfcc):
         row[f"mfcc_{j+1}_mean"] = float(np.mean(mfcc[j]))
         row[f"mfcc_{j+1}_std"] = float(np.std(mfcc[j]))
         row[f"delta_{j+1}_mean"] = float(np.mean(delta[j]))
+        if mfcc_cfg.extra_deltas:
+            row[f"delta_{j+1}_std"] = float(np.std(delta[j]))
+            row[f"delta2_{j+1}_std"] = float(np.std(delta2[j]))
 
     row["zcr_mean"] = float(np.mean(zcr))
     row["rms_mean"] = float(np.mean(rms))
@@ -178,8 +224,35 @@ def extract_second_features(audio_chunk, sr, background=None):
 # ============================================================
 
 
-def main():
+def parse_args(argv=None):
+    parser = argparse.ArgumentParser(
+        description="Make the per-second features CSV from the WAV files in data/raw_data.",
+    )
+    parser.add_argument("--n-mfcc", type=int, default=N_MFCC, help="number of MFCC coefficients")
+    parser.add_argument("--n-fft", type=int, default=N_FFT, help="FFT frame length for the MFCC")
+    parser.add_argument("--n-mels", type=int, default=N_MELS, help="number of mel bands")
+    parser.add_argument("--extra-deltas", action="store_true",
+                        help="also add the std of the deltas and of the delta-deltas")
+    parser.add_argument("--variants", action="store_true",
+                        help="build every variant in MFCC_VARIANTS, each in its own CSV")
+    return parser.parse_args(argv)
+
+
+def main(argv=None):
+    args = parse_args(argv)
+    if args.variants:
+        configs = MFCC_VARIANTS
+    else:
+        configs = [MfccConfig(args.n_mfcc, args.n_fft, args.n_mels, args.extra_deltas)]
+    for cfg in configs:
+        print(f"\n=== {cfg} ===")
+        build_features(cfg)
+
+
+def build_features(mfcc_cfg=MfccConfig()):
+    """Compute the features for every second of every recording and write the CSV."""
     os.makedirs(OUTPUT_DIR, exist_ok=True)
+    output_csv = mfcc_cfg.output_csv()
 
     label_lookup = load_label_lookup(LABELS_CSV)
     print(f"Loaded {len(label_lookup)} labeled seconds from {LABELS_CSV}")
@@ -213,7 +286,9 @@ def main():
             label = label_lookup.get(chunk_start, None)
 
             chunk = y[i * sr : (i + 1) * sr]
-            features = extract_second_features(chunk, sr, background=background)
+            features = extract_second_features(
+                chunk, sr, background=background, mfcc_cfg=mfcc_cfg
+            )
             if features is None:
                 continue
 
@@ -238,10 +313,10 @@ def main():
             f"{duplicates} duplicate rows on (source_file, start); CSV not written."
         )
 
-    df.to_csv(OUTPUT_CSV, index=False)
+    df.to_csv(output_csv, index=False)
 
     labeled = df["label"].notna().sum()
-    print(f"\nDone. Saved to: {OUTPUT_CSV}")
+    print(f"\nDone. Saved to: {output_csv}")
     print(f"Total rows: {len(df)}  |  Labeled: {labeled}  |  Unlabeled: {len(df) - labeled}")
     print(f"Columns: {df.shape[1]}")
 
