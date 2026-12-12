@@ -1,8 +1,8 @@
 # Planning per week
 
-Ieder teamlid werkt 4 uur per week aan het project. Het project is af op vrijdag 29-01-2027.
+Ieder teamlid werkt 4 uur per week aan het project; Khaleel mag als teamleider meer uren en kaarten hebben. Het project is af op vrijdag 29-01-2027.
 We tellen in lesweken. De Done-lijst op Trello heet naar de lesweek: **Done week 11**, **Done week 12**, enzovoort.
-Tonna is de contactpersoon voor Sam en doet coördinatie en rapportage; Malak doet literatuur en methode (de rollen zijn in lesweek 12 omgewisseld).
+Khaleel is teamleider en sinds lesweek 14 de contactpersoon voor Sam. Tonna doet rapportage en documentatie; Malak doet literatuur en methode.
 De fasen komen uit het plan van aanpak, hoofdstuk 5. Daar staat de oplevering in lesweek 18; lesweek 19 is de laatste week.
 We volgen de data science life cycle: probleem begrijpen, data begrijpen, data voorbereiden, modelleren, evalueren en opleveren. Elke fase krijgt een plek in het rapport.
 
@@ -60,10 +60,10 @@ We volgen de data science life cycle: probleem begrijpen, data begrijpen, data v
 
 ## Lesweek 15 (14-12 t/m 18-12)
 - Gamal: alle modellen vergelijken en een keuze maken (macro-F1, precision buzz, spreiding over de folds); als lesweek 14 daar aanleiding voor geeft, ook met cluster-features of semi-supervised (label propagation).
-- Khaleel: resultaten per recorder (16 kHz en 384 kHz); pipeline opschonen.
+- Khaleel: gesprek met Sam op woensdag 16-12 om 15:00; resultaten per recorder (16 kHz en 384 kHz); pipeline opschonen.
 - Ahmed: fouten van het gekozen model beluisteren (kwalitatieve foutanalyse).
 - Malak: methodehoofdstuk van het adviesrapport.
-- Tonna: resultatenhoofdstuk opzetten.
+- Tonna: eerste versie van het datahoofdstuk; resultatenhoofdstuk opzetten.
 
 ## Kerstvakantie (21-12-2026 t/m 01-01-2027): geen kaarten
 
