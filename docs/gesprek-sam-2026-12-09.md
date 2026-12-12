@@ -59,7 +59,7 @@ Sam vindt clustering een goed idee: "daar kun je veel uit halen".
 | Afspraak | Wie |
 |---|---|
 | Volgend gesprek: **woensdag 16-12-2026 om 15:00** (29:08 tot 29:17). | iedereen |
-| Sam een bevestiging van de afspraak sturen ("stuur maar een OK"). | Tonna |
+| Sam een bevestiging van de afspraak sturen ("stuur maar een OK"). | Khaleel |
 | Bij het volgende gesprek laten we zien wat we met deze feedback gedaan hebben, met spectrogrammen. | team |
 
 ## Nagekomen: het model van Sam (11-12-2026)
@@ -74,8 +74,8 @@ Wij hebben dat nagerekend met onze features en een random forest:
 | Per opname (`StratifiedGroupKFold`, zoals wij) | 0,47 |
 
 - Een willekeurige split maakt de score hoger, omdat seconden uit dezelfde opname op elkaar lijken.
-- Met dezelfde split blijven onze features ver onder die van Sam. Het grootste verschil zit dus in zijn features.
-- Via Tonna vragen we Sam welke features hij gebruikte (of zijn script) en hoe hij splitste.
+- Met dezelfde split blijven onze features ver onder die van Sam. De split alleen verklaart het verschil dus niet. Het kan aan zijn features liggen, aan de instellingen van het model of aan een ander lek in de evaluatie. Dat weten we pas als we zijn script zien.
+- Khaleel vraagt Sam welke features hij gebruikte (of zijn script) en hoe hij splitste.
 
 ## Wat dit betekent voor lesweek 15
 
