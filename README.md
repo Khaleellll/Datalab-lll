@@ -79,11 +79,23 @@ Het script zet de ruwe WAV-opnames en het labelbestand om in één feature-CSV v
 **Draaien** (vanuit de hoofdmap van de repo):
 
 ```bash
-uv run preprocess
-# of: uv run python src/preprocessdata.py
+uv run preprocess              # de standaard-CSV (ca. 30 seconden)
+uv run preprocess --variants   # daarnaast vier MFCC-varianten (ca. 2 minuten)
 ```
 
-Het script toont de voortgang per bestand en een samenvatting. Let op: het **overschrijft** `data/processed_data/bee_features_per_second.csv`.
+Het script toont de voortgang per bestand en een samenvatting. Let op: het **overschrijft** de CSV's in `data/processed_data/`.
+
+**Draai het opnieuw na elke `git pull` waarin `src/preprocessdata.py` is veranderd.** De CSV's staan niet in git (AVG, zie `CLAUDE.md`): iedereen maakt ze zelf uit de WAV-bestanden. Een notebook dat een kolom of bestand mist, heeft meestal een oude CSV.
+
+| Bestand in `data/processed_data/` | Gemaakt met | Inhoud |
+|---|---|---|
+| `bee_features_per_second.csv` | `uv run preprocess` | 64 features + 2 voor de dominante frequentie |
+| `bee_features_mfcc20_nfft512_nmels64_deltas.csv` | `uv run preprocess --variants` | standaard-MFCC met extra delta's |
+| `bee_features_mfcc40_nfft512_nmels64_deltas.csv` | `uv run preprocess --variants` | 40 MFCC's |
+| `bee_features_mfcc20_nfft2048_nmels128_deltas.csv` | `uv run preprocess --variants` | fijnere FFT en meer mel-banden |
+| `bee_features_mfcc40_nfft2048_nmels128_deltas.csv` | `uv run preprocess --variants` | 40 MFCC's, fijnere FFT en meer mel-banden |
+
+Een eigen variant kan ook: `uv run preprocess --n-mfcc 30 --n-fft 1024 --n-mels 96 --extra-deltas`. Zie `uv run preprocess --help`.
 
 **Stap voor stap:**
 
@@ -108,8 +120,11 @@ Het script toont de voortgang per bestand en een samenvatting. Let op: het **ove
 | `rms_mean` | RMS-energie: totale luidheid |
 | `spectral_centroid_mean` | "helderheid" van het geluid |
 | `spectral_rolloff_mean` | frequentie waaronder 85% van de energie ligt |
+| `dominant_freq_100_500` | frequentie (Hz) met de meeste energie tussen 100 en 500 Hz |
+| `dominant_freq_100_500_rel` | idem, maar ten opzichte van het achtergrondspectrum van de opname |
+| `delta_1_std` …, `delta2_1_std` … | alleen in de varianten: spreiding van de eerste en tweede afgeleide |
 
-**Instellingen** (constanten bovenaan het script):
+**Instellingen** (constanten bovenaan het script, of opties bij `uv run preprocess`):
 
 | Variabele | Standaard | Betekenis |
 |---|---|---|
@@ -119,7 +134,7 @@ Het script toont de voortgang per bestand en een samenvatting. Let op: het **ove
 | `HOP_LENGTH` | `256` | stap tussen frames (~16 ms bij 16 kHz) |
 | `N_MELS` | `64` | aantal Mel-filters |
 
-**Bekend probleem:** het script zoekt eerst naar `*.WAV` en daarna naar `*.wav`. Op Windows en macOS vindt het daardoor elk bestand twee keer, en staat elke rij dubbel in de output. Het notebook ontdubbelt de data eerst; het script repareren staat op de takenlijst.
+**Dubbele rijen opgelost (PR #5):** het script vond op Windows elk WAV-bestand twee keer. Nu wordt elk bestand één keer verwerkt, en stopt het script als er toch dubbele rijen ontstaan. Heb je nog een CSV met 18.396 rijen in plaats van 9.198? Draai dan `uv run preprocess` opnieuw.
 
 ## Belangrijkste bevindingen uit de EDA
 
@@ -148,10 +163,10 @@ Meer details staan in het notebook en in [docs/Datakwaliteit hommelopnames.pdf](
 
 | Naam | Aandachtsgebied |
 |---|---|
-| Malak Alshehabi | Coördinatie en rapportage |
+| Malak Alshehabi | Literatuur en bronnen |
 | Ahmed Bashabeeb | Labelcontrole en geluidsanalyse |
-| Khaleel Al-Aqel | Data en features |
-| Tonna Tekle | Literatuur en bronnen |
+| Khaleel Al-Aqel | Teamleider; data en features; contact met de opdrachtgever |
+| Tonna Tekle | Rapportage en documentatie |
 | Gamal Al-Sabeei | Publieke datasets en externe validatie |
 
 Begeleiding: Mike Huisman, Mirabai Vosteen.
