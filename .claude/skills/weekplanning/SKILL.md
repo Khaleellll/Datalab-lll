@@ -27,11 +27,11 @@ akkoord van Khaleel.
   | Malak | Tonna | `25154133` |
   | Tonna | Khaleel | `Khaleellll` |
 
-- **Rollen:** vast per persoon. Khaleel: data en features. Gamal: modellen. Ahmed: evaluatie en
-  analyse. Malak: literatuur en methode. Tonna: coördinatie, rapportage en contact met Sam (sinds
-  lesweek 12; daarvoor deed Malak dat).
+- **Rollen:** vast per persoon. Khaleel: teamleider, data en features, en contact met Sam (sinds
+  lesweek 14; daarvoor deed Tonna dat). Gamal: modellen. Ahmed: evaluatie en analyse. Malak:
+  literatuur en methode. Tonna: rapportage en documentatie.
 - **Akkoord:** Khaleel beheert het bord en geeft akkoord.
-- **Opdrachtgever:** dr. Sam Aerts. Het contact loopt via Tonna. Zijn besluiten staan in
+- **Opdrachtgever:** dr. Sam Aerts. Het contact loopt via Khaleel. Zijn besluiten staan in
   `docs/besluiten-<jjjj-mm-dd>.md`.
 - **Lijsten:**
   - **Wachten op**: dingen die bij Sam of een ander liggen;
@@ -41,9 +41,11 @@ akkoord van Khaleel.
   `docs/planning.md` zet elke lesweek naast de data; de kerstvakantie telt niet mee.
 - **Einddatum:** het project is af op vrijdag 29-01-2027 (lesweek 19).
 - **Tijd:** ieder teamlid werkt 4 uur per week aan het project. Daarvan gaat ca. 0,5 uur naar de
-  reviewkaart en ca. 3,5 uur naar de andere kaarten.
+  reviewkaart en ca. 3,5 uur naar de andere kaarten. Khaleel is de uitzondering: hij mag meer uren
+  hebben.
 - **Aantal kaarten:** ieder teamlid krijgt per week hetzelfde aantal kaarten, meestal 3 plus de
   reviewkaart. Het aantal mag per week verschillen, maar binnen een week is het voor iedereen gelijk.
+  Khaleel is de uitzondering: hij mag meer kaarten hebben.
 - **Deadlines:** een kaart krijgt een deadline om 23:30 Amsterdamse tijd. Dat is 22:30 UTC in de
   wintertijd en 21:30 UTC in de zomertijd.
 - **Vrijdag:** op vrijdag laten we Sam iets nieuws zien. Niet alles hoeft dan af te zijn, wel een
@@ -107,7 +109,7 @@ akkoord van Khaleel.
      - de extra info uit `$ARGUMENTS`.
    - **Tijd:**
      - Geef elke kaart een schatting in uren.
-     - Per persoon is er 4 uur per week. Tel de kaarten mee die nog in To Do of In progress staan.
+     - Per persoon is er 4 uur per week (Khaleel mag meer). Tel de kaarten mee die nog in To Do of In progress staan.
      - Past het niet? Schuif werk door naar een volgende week, en zeg wat dat betekent voor
        29-01-2027.
    - **Verdelen:**
@@ -115,8 +117,8 @@ akkoord van Khaleel.
        en aan de auteurs van PR's en commits. Twijfel je? Kijk dan naar de aandachtsgebieden in de
        README.
      - Kaarten die dezelfde bestanden raken, krijgt één persoon. Zo voorkom je mergeconflicten.
-     - Houd de belasting per persoon gelijk: iedereen ongeveer 4 uur.
-     - Geef iedereen hetzelfde aantal kaarten (meestal 3). Is een taak te groot, splits hem dan in
+     - Houd de belasting per persoon gelijk: iedereen ongeveer 4 uur, behalve Khaleel.
+     - Geef iedereen behalve Khaleel hetzelfde aantal kaarten (meestal 3). Is een taak te groot, splits hem dan in
        kleinere kaarten binnen dezelfde rol, met dezelfde branch. Heeft iemand te weinig werk, voeg
        dan werk uit zijn of haar eigen rol toe, bijvoorbeeld uit een volgende lesweek. Kaarten die
        nog in To Do of In progress staan, tellen mee.
@@ -173,7 +175,7 @@ akkoord van Khaleel.
    alleen het veld dat hij noemt. Verplaats, archiveer of rond niets af zonder dat hij erom vraagt.
 10. **Controleren.** Lees de lijsten opnieuw met `trelloReadCard`, actie `list_by_list`.
     - Staat elke nieuwe kaart in de juiste lijst, met de juiste deadline en checklist?
-    - Heeft iedereen deze week hetzelfde aantal kaarten, met één reviewkaart?
+    - Heeft iedereen behalve Khaleel deze week hetzelfde aantal kaarten, en iedereen één reviewkaart?
     - Heeft elke werkkaart met een **Branch** de juiste **Reviewer**?
     - Zijn de bestaande kaarten ongewijzigd, op de afgesproken wijzigingen na?
 11. **Afsluiten.** Geef in je antwoord:

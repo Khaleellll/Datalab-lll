@@ -150,8 +150,8 @@ Meer details staan in het notebook en in [docs/Datakwaliteit hommelopnames.pdf](
 |---|---|
 | Malak Alshehabi | Literatuur en bronnen |
 | Ahmed Bashabeeb | Labelcontrole en geluidsanalyse |
-| Khaleel Al-Aqel | Data en features |
-| Tonna Tekle | Coördinatie, rapportage en contact met de opdrachtgever |
+| Khaleel Al-Aqel | Teamleider; data en features; contact met de opdrachtgever |
+| Tonna Tekle | Rapportage en documentatie |
 | Gamal Al-Sabeei | Publieke datasets en externe validatie |
 
 Begeleiding: Mike Huisman, Mirabai Vosteen.
