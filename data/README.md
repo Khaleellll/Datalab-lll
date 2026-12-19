@@ -52,7 +52,10 @@ Elke rij is één geluid, met een begin en een eind. Vroeger was elke rij één 
 
 - **Gebruik alleen de 22 opnames die in dit bestand staan.** In de andere opnames kan ook hommelgeluid zitten, dus die zijn geen ruis.
 - Alles zonder label in deze 22 opnames telt als ruis.
-- **Houd `20260526_115500` en `20260526_115600` altijd samen in train of in test.** Er loopt één lang geluid van de ene opname door in de andere. Dat geluid is 88% van alle `pollination_buzz`.
+- **Houd deze drie paren altijd samen in train of in test.** In elk paar loopt een geluid van de ene opname door in de andere:
+  - `20260526_115500` en `20260526_115600`: één lang geluid, 88% van alle `pollination_buzz`
+  - `20260526_100900` en `20260526_101000`: `flight_buzz`
+  - `20260526_103500` en `20260526_103600`: `flight_buzz`
 - De labels zijn beter dan de oude, maar volgens Sam niet 100% zeker. Twijfel je? Luister naar de WAV en schrijf het op. Pas het labelbestand niet zelf aan.
 
 ## De andere bestanden in `new-data/`
