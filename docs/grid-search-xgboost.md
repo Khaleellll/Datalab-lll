@@ -1,5 +1,7 @@
 # Grid search voor XGBoost
 
+> **Let op:** deze resultaten zijn gemaakt met de oude labels (van voor 17-12-2026).
+
 **Auteur:** Malak Alshehabi
 **Reviewer:** Tonna Tekle
 **Buiten scope:** de grid search zelf draaien (lesweek 13, Gamal)

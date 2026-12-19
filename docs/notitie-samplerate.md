@@ -1,6 +1,6 @@
 # Notitie: resamplen naar 16 kHz en de 384 kHz-opnames
 
-Lesweek 12, Khaleel. De analyse staat in `notebooks/samplerate_check.ipynb`.
+Lesweek 12, Khaleel. De analyse staat in `notebooks/archief-oude-labels/samplerate_check.ipynb`.
 
 ## Aanleiding
 

@@ -1,5 +1,7 @@
 # Factsheet: hommelgedrag herkennen uit geluid
 
+> **Let op:** deze resultaten zijn gemaakt met de oude labels (van voor 17-12-2026).
+
 **Concept, eerste tekst voor blok 1 (vraag) en blok 2 (data).** De blokken 0, 3, 4 en 5 volgen later. Indeling: `docs/factsheet-opzet.md`.
 
 ## 1. De vraag
@@ -29,7 +31,7 @@ We gebruiken opnames die een masterstudent eerder in de proefkas maakte en zelf 
 | Cijfer in de tekst | Bron |
 |---|---|
 | 150 opnames; 138 op 16 kHz, 12 op 384 kHz | `README.md` (bevindingen EDA); `docs/notitie-samplerate.md` |
-| 9.198 seconden; 3.716 gelabeld; 5.482 zonder label | `docs/voortgang-sam-week12.md`, uitkomst 1; `notebooks/eda_gecombineerd.ipynb` |
+| 9.198 seconden; 3.716 gelabeld; 5.482 zonder label | `docs/voortgang-sam-week12.md`, uitkomst 1; `notebooks/archief-oude-labels/eda_gecombineerd.ipynb` |
 | 139 `buzz` en 111 `flight` | `README.md`; `docs/notitie-samplerate.md` (89 + 50 en 99 + 12) |
 | 3.466 ruis | `radio` 1.656 + `voice` 1.509 + `noise` 301 (`docs/notitie-samplerate.md`); 139 + 111 + 3.466 = 3.716 |
 | 40% en 60% | 3.716 en 5.482 van 9.198 (40,4% en 59,6%) |
