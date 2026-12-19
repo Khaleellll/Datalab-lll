@@ -44,6 +44,7 @@ Alles draait vanuit de hoofdmap van de repo.
 uv sync                                                  # omgeving maken of bijwerken
 uv run nbstripout --install --attributes .gitattributes  # één keer per clone
 uv run preprocess                                        # features opnieuw maken (overschrijft de CSV in data/processed_data/)
+uv run vensters                                          # venstertabel van de nieuwe labels maken (zie docs/vensters.md)
 uv run jupyter notebook                                  # Jupyter starten
 uv add <package>                                         # package toevoegen; commit pyproject.toml en uv.lock
 ```
@@ -53,4 +54,4 @@ uv add <package>                                         # package toevoegen; co
 - Packages beheren we alleen met uv. Gebruik geen `pip install` in de projectomgeving.
 - Paden naar data altijd relatief: vanuit de root `data/...`, vanuit een notebook `../data/...`.
 - Notebooks en documentatie schrijven we in het Nederlands.
-- Wijzig `data/` nooit vanuit code, behalve via `src/preprocessdata.py` naar `data/processed_data/`.
+- Wijzig `data/` nooit vanuit code, behalve via `src/preprocessdata.py` en `src/vensters.py` naar `data/processed_data/`.

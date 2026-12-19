@@ -72,6 +72,10 @@ Volgens de opdrachtgever worden korte geluidsfragmenten ingedeeld in gedragsklas
 | `voice` | menselijke stem |
 | `silence` | stilte of omgevingsgeluid (komt niet voor in het huidige labelbestand) |
 
+## Nieuwe labels: vensters maken
+
+Sinds 17-12-2026 werken we met de nieuwe labels van Sam. `uv run vensters` maakt daarvan een tabel met korte vensters, labels en features. Uitleg, controle en hoe je splitst: [docs/vensters.md](docs/vensters.md).
+
 ## Preprocessing: `src/preprocessdata.py`
 
 Het script zet de ruwe WAV-opnames en het labelbestand om in één feature-CSV voor het trainen van modellen. We mogen het script aanpassen en er andere features uit halen.
