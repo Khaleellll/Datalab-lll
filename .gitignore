@@ -8,6 +8,8 @@ raw_labels/
 processed_data/
 *.wav
 *.WAV
+*.mp3
+*.mat
 *.csv
 
 # Python en uv
