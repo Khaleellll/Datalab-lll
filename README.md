@@ -20,7 +20,7 @@ uv run nbstripout --install --attributes .gitattributes  # één keer per clone:
 Zet daarna de data in `data/` (zie [data/README.md](data/README.md)) en open het notebook:
 
 ```bash
-uv run jupyter notebook notebooks/eda_gecombineerd.ipynb
+uv run jupyter notebook notebooks/archief-oude-labels/eda_gecombineerd.ipynb
 ```
 
 In VS Code kies je als kernel de Python uit `.venv`.
@@ -42,8 +42,8 @@ Datalab-lll/
 │   └── processed_data/          # bee_features_per_second.csv
 ├── src/
 │   └── preprocessdata.py        # WAV + labels -> features per seconde
-├── notebooks/
-│   └── eda_gecombineerd.ipynb   # eerste data-analyse
+├── notebooks/                   # nieuwe notebooks
+│   └── archief-oude-labels/     # notebooks met de oude labels (van voor 17-12-2026)
 └── docs/
     ├── werkwijze-git.md         # clonen, uv, data, branch, pull request
     └── Datakwaliteit hommelopnames.pdf   # datakwaliteit en vragen aan de opdrachtgever

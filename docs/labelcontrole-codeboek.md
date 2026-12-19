@@ -1,5 +1,7 @@
 # Labelcontrole: codeboek en methode
 
+> **Let op:** deze resultaten zijn gemaakt met de oude labels (van voor 17-12-2026).
+
 **Auteur:** Malak Alshehabi
 **Reviewer:** Tonna Tekle
 **Voor:** Ahmed (beoordelaar 1), Malak (beoordelaar 2) en het methodehoofdstuk van het adviesrapport

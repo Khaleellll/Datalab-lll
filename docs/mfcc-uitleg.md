@@ -60,7 +60,7 @@ Bij spraak zit in de lage coëfficiënten vooral de vorm van mond en keel, en in
 
 ## Waarom zou MFCC 20 belangrijk zijn voor hommelgeluid?
 
-In de feature importance van lesweek 11 was `mfcc_20_mean` de belangrijkste feature voor de SVM (Ahmed, `notebooks/feature_importance.ipynb`, ook genoemd in PR #29). Ik denk dat het met de toonhoogte van een buzz te maken heeft.
+In de feature importance van lesweek 11 was `mfcc_20_mean` de belangrijkste feature voor de SVM (Ahmed, `notebooks/archief-oude-labels/feature_importance.ipynb`, ook genoemd in PR #29). Ik denk dat het met de toonhoogte van een buzz te maken heeft.
 
 **Mijn redenering:**
 

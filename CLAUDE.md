@@ -34,6 +34,7 @@ We herkennen hommelgedrag uit geluidsopnames van één seconde uit de proefkas v
 | `data/` | data, niet in git (zie `data/README.md`) |
 | `src/` | herbruikbare Python-code, o.a. `preprocessdata.py` |
 | `notebooks/` | analyses en experimenten; paden naar data beginnen met `../data/` |
+| `notebooks/archief-oude-labels/` | notebooks met de oude labels (van voor 17-12-2026), alleen als archief; paden beginnen met `../../data/` |
 | `docs/` | werkwijze en verslagen |
 
 ## Commando's

@@ -3,7 +3,7 @@
 **Auteur:** Malak Alshehabi
 **Reviewer:** Tonna Tekle
 
-Zelf clusteren valt hier buiten. Dat heeft Gamal gedaan in `notebooks/clustering.ipynb` (PR #23).
+Zelf clusteren valt hier buiten. Dat heeft Gamal gedaan in `notebooks/archief-oude-labels/clustering.ipynb` (PR #23).
 
 ## Vraag
 
