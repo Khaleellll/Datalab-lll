@@ -26,3 +26,6 @@ dist/
 Thumbs.db
 desktop.ini
 .idea/
+
+# Resultaten uit notebooks (alleen lokaal)
+notebooks/resultaten/
