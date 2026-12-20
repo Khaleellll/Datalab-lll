@@ -5,8 +5,8 @@ Laat zien welke features de gedragsklassen (buzz, flight, noise, radio, voice) h
 met uitleg per feature en per methode.
 
 Starten (vanuit de projectmap):
-    pip install streamlit plotly scikit-learn pandas
-    streamlit run feature_app.py
+    uv sync
+    uv run streamlit run feature_app.py
 """
 import json
 from pathlib import Path
@@ -155,7 +155,8 @@ c2.metric("Features", len(FEATURES))
 c3.metric("Beste feature", scores.index[0])
 c4.metric("Overbodig door correlatie", len(weg))
 
-json_pad = Path(pad).with_name("geselecteerde_features.json")
+# de selectie uit notebooks/feature_selectie.ipynb (staat in notebooks/resultaten/, niet in data/)
+json_pad = Path(__file__).parent / "notebooks" / "resultaten" / "geselecteerde_features.json"
 if json_pad.exists():
     sel = json.loads(json_pad.read_text())
     st.success(f"**Selectie uit het notebook** (top {sel['k']}, macro-F1 {sel['macro_f1_selectie']} "
