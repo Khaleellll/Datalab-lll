@@ -13,6 +13,7 @@ dependencies = [
     "scikit-learn>=1.7.2",
     "seaborn>=0.13.2",
     "soundfile>=0.12",
+    "umap-learn>=0.6.0",
     "xgboost>=3.2.0",
 ]
 
