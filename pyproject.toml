@@ -11,6 +11,7 @@ dependencies = [
     "numpy>=1.24",
     "pandas>=2.0",
     "scikit-learn>=1.7.2",
+    "scipy>=1.11",
     "seaborn>=0.13.2",
     "soundfile>=0.12",
     "umap-learn>=0.6.0",
@@ -19,9 +20,10 @@ dependencies = [
 
 [project.scripts]
 preprocess = "preprocessdata:main"
+vensters = "vensters:main"
 
 [tool.hatch.build.targets.wheel]
-only-include = ["src/preprocessdata.py"]
+only-include = ["src/preprocessdata.py", "src/vensters.py"]
 sources = ["src"]
 
 [build-system]
